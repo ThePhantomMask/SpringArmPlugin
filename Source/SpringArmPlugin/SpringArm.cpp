@@ -78,7 +78,7 @@ void SpringArm::BeginPlay(SceneBeginData* data)
 void SpringArm::OnEnable()
 {
     GetScene()->Ticking.LateUpdate.AddTick<SpringArm, &SpringArm::ProcessSpring>(this);
-#ifdef USE_EDITOR
+#if USE_EDITOR
     GetScene()->Ticking.LateUpdate.AddTickExecuteInEditor<SpringArm, &SpringArm::ProcessSpring>(this);
 #endif
 
@@ -89,7 +89,7 @@ void SpringArm::OnEnable()
 void SpringArm::OnDisable()
 {
     GetScene()->Ticking.LateUpdate.RemoveTick(this);
-#ifdef USE_EDITOR
+#if USE_EDITOR
     GetScene()->Ticking.LateUpdate.RemoveTickExecuteInEditor(this);
 #endif
 
